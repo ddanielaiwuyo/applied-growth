@@ -1,28 +1,44 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, FormEvent } from "react";
 import "./index.css";
 
 const EMAIL = "applied-growth@gmail.com";
+const FORMSPREE_URL = import.meta.env.VITE_FORMSPREE_URL as string;
 
-type Page = "home" | "portfolio" | "about";
+type Page = "home" | "portfolio" | "contact";
 
 function getPage(): Page {
 	const hash = window.location.hash.slice(1);
 	if (hash === "portfolio") return "portfolio";
-	if (hash === "about") return "about";
+	if (hash === "contact") return "contact";
 	return "home";
 }
 
 function Nav({ page }: { page: Page }) {
+	const [menuOpen, setMenuOpen] = useState(false);
+	const close = useCallback(() => setMenuOpen(false), []);
+
 	return (
-		<nav className="nav">
-			<span className="nav-logo">Applied Growth</span>
-			<div className="nav-links">
-				<a href="#" className={`nav-link${page === "home" ? " active" : ""}`}>Home</a>
-				<a href="#portfolio" className={`nav-link${page === "portfolio" ? " active" : ""}`}>Portfolio</a>
-				<a href="#about" className={`nav-link${page === "about" ? " active" : ""}`}>About</a>
-			</div>
-			<a href={`mailto:${EMAIL}`} className="nav-cta">Contact Us</a>
-		</nav>
+		<>
+			<nav className="nav">
+				<button className="nav-hamburger" onClick={() => setMenuOpen(o => !o)} aria-label="Menu">
+					{menuOpen ? "✕" : "☰"}
+				</button>
+				<a href="#" className="nav-logo" onClick={close}>Applied Growth</a>
+				<div className="nav-links">
+					<a href="#" className={`nav-link${page === "home" ? " active" : ""}`}>Home</a>
+					<a href="#portfolio" className={`nav-link${page === "portfolio" ? " active" : ""}`}>Portfolio</a>
+					<a href="#contact" className={`nav-link${page === "contact" ? " active" : ""}`}>Contact</a>
+				</div>
+			</nav>
+			{menuOpen && (
+				<div className="nav-mobile-menu">
+					<a href="#" className="nav-mobile-link" onClick={close}>Home</a>
+					<a href="#portfolio" className="nav-mobile-link" onClick={close}>Portfolio</a>
+					<a href="#contact" className="nav-mobile-link" onClick={close}>Contact</a>
+				<a href="#contact" className="nav-mobile-cta" onClick={close}>Contact Us</a>
+				</div>
+			)}
+		</>
 	);
 }
 
@@ -37,7 +53,7 @@ function HomeContent() {
 					Websites, business profiles, and digital ads that work for you around the clock.
 				</p>
 				<div className="hero-actions">
-					<a href={`mailto:${EMAIL}`} className="btn-primary">Contact Us →</a>
+					<a href="#contact" className="btn-primary">Contact Us →</a>
 					<a href="#portfolio" className="btn-ghost">View Portfolio</a>
 				</div>
 			</section>
@@ -70,9 +86,9 @@ function HomeContent() {
 						<p className="deal-tier">Starter</p>
 						<p className="deal-price">Website</p>
 						<div className="deal-pricing">
-							<span className="deal-onetime">£299 <span className="deal-label">one-time</span></span>
+							<span className="deal-onetime">£123 <span className="deal-label">one-time</span></span>
 							<span className="deal-divider">+</span>
-							<span className="deal-retainer">£29<span className="deal-label">/mo</span></span>
+							<span className="deal-retainer">£23.41<span className="deal-label">/mo</span></span>
 						</div>
 						<ul className="deal-list">
 							<li>Custom website design</li>
@@ -80,15 +96,15 @@ function HomeContent() {
 							<li>Contact page</li>
 							<li>Hosting + maintenance included</li>
 						</ul>
-						<a href={`mailto:${EMAIL}`} className="btn-ghost deal-btn">Contact Us</a>
+						<a href="#contact" className="btn-ghost deal-btn">Contact Us</a>
 					</div>
 					<div className="deal-card">
 						<p className="deal-tier">Growth</p>
 						<p className="deal-price">Website + Profile</p>
 						<div className="deal-pricing">
-							<span className="deal-onetime">£499 <span className="deal-label">one-time</span></span>
+							<span className="deal-onetime">£200 <span className="deal-label">one-time</span></span>
 							<span className="deal-divider">+</span>
-							<span className="deal-retainer">£49<span className="deal-label">/mo</span></span>
+							<span className="deal-retainer">£33<span className="deal-label">/mo</span></span>
 						</div>
 						<ul className="deal-list">
 							<li>Everything in Starter</li>
@@ -96,15 +112,15 @@ function HomeContent() {
 							<li>Review management</li>
 							<li>2 rounds of revisions</li>
 						</ul>
-						<a href={`mailto:${EMAIL}`} className="btn-ghost deal-btn">Contact Us</a>
+						<a href="#contact" className="btn-ghost deal-btn">Contact Us</a>
 					</div>
 					<div className="deal-card">
 						<p className="deal-tier">Full Stack</p>
 						<p className="deal-price">Website + Ads + Support</p>
 						<div className="deal-pricing">
-							<span className="deal-onetime">£699 <span className="deal-label">one-time</span></span>
+							<span className="deal-onetime">£350 <span className="deal-label">one-time</span></span>
 							<span className="deal-divider">+</span>
-							<span className="deal-retainer">£99<span className="deal-label">/mo</span></span>
+							<span className="deal-retainer">£140<span className="deal-label">/mo</span></span>
 						</div>
 						<ul className="deal-list">
 							<li>Everything in Growth</li>
@@ -112,7 +128,7 @@ function HomeContent() {
 							<li>Ad spend billed separately</li>
 							<li>Monthly performance report</li>
 						</ul>
-						<a href={`mailto:${EMAIL}`} className="btn-ghost deal-btn">Contact Us</a>
+						<a href="#contact" className="btn-ghost deal-btn">Contact Us</a>
 					</div>
 				</div>
 			</section>
@@ -186,6 +202,7 @@ function PortfolioContent() {
 	return (
 		<div className="page">
 			<div className="page-header">
+				<a href="#" className="back-link">← Home</a>
 				<h2 className="page-title">Portfolio</h2>
 				<p className="page-subtitle">Businesses we've helped grow online.</p>
 			</div>
@@ -211,15 +228,103 @@ function PortfolioContent() {
 	);
 }
 
-function AboutContent() {
+
+function ContactContent() {
+	const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+	const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+	async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+		e.preventDefault();
+		setStatus("sending");
+		try {
+			const res = await fetch(FORMSPREE_URL, {
+				method: "POST",
+				headers: { "Content-Type": "application/json", Accept: "application/json" },
+				body: JSON.stringify(form),
+			});
+			setStatus(res.ok ? "sent" : "error");
+		} catch {
+			setStatus("error");
+		}
+	}
+
+	if (status === "sent") {
+		return (
+			<div className="page">
+				<div className="thankyou">
+					<p className="thankyou-eyebrow">Message received</p>
+					<h2 className="thankyou-heading">Thank you for reaching out.</h2>
+					<p className="thankyou-sub">We'll get back to you shortly.</p>
+					<a href="#" className="btn-ghost">← Back to Home</a>
+				</div>
+			</div>
+		);
+	}
+
 	return (
 		<div className="page">
 			<div className="page-header">
-				<h2 className="page-title">About</h2>
-				<p className="page-subtitle">Coming soon.</p>
+				<a href="#" className="back-link">← Home</a>
+				<h2 className="page-title">Contact</h2>
+				<p className="page-subtitle">Tell us about your business and we'll get back to you.</p>
 			</div>
-			<div className="placeholder">
-				<p className="placeholder-text">More about the team and our story is on the way.</p>
+			<div className="contact-layout">
+				<div className="contact-info">
+					<h3 className="contact-info-heading">Let's work together.</h3>
+					<p className="contact-info-body">
+						Whether you need a new website, want to set up a business profile, or are ready to run your first ad campaign — we're here to help.
+					</p>
+					<div className="contact-info-items">
+						<div className="contact-info-item">
+							<span className="contact-info-label">Email</span>
+							<a href={`mailto:${EMAIL}`} className="email-link">{EMAIL}</a>
+						</div>
+						<div className="contact-info-item">
+							<span className="contact-info-label">Response time</span>
+							<span className="contact-info-value">Within 24 hours</span>
+						</div>
+					</div>
+				</div>
+				<div className="contact-form-wrap">
+					<form className="contact-form" onSubmit={handleSubmit}>
+							<div className="contact-form-row">
+								<label className="form-label">
+									Name
+									<input
+										className="form-input"
+										type="text"
+										required
+										value={form.name}
+										onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+									/>
+								</label>
+								<label className="form-label">
+									Email
+									<input
+										className="form-input"
+										type="email"
+										required
+										value={form.email}
+										onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+									/>
+								</label>
+							</div>
+							<label className="form-label">
+								Message
+								<textarea
+									className="form-textarea"
+									required
+									rows={6}
+									value={form.message}
+									onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
+								/>
+							</label>
+							{status === "error" && <p className="form-error">Something went wrong. Try again.</p>}
+							<button className="btn-primary form-submit" type="submit" disabled={status === "sending"}>
+								{status === "sending" ? "Sending..." : "Send Message →"}
+							</button>
+						</form>
+				</div>
 			</div>
 		</div>
 	);
@@ -239,10 +344,10 @@ export default function App() {
 			<Nav page={page} />
 			{page === "home" && <HomeContent />}
 			{page === "portfolio" && <PortfolioContent />}
-			{page === "about" && <AboutContent />}
+
+			{page === "contact" && <ContactContent />}
 			<footer className="footer">
 				<span className="footer-name">Applied Growth © 2025</span>
-				<a href={`mailto:${EMAIL}`} className="footer-email">{EMAIL}</a>
 			</footer>
 		</div>
 	);
