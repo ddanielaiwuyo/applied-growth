@@ -1,7 +1,8 @@
 [
 	{
-		"name": "persona-mp3-thoughts",
-		"link": "some_link_to_the_website",
-		"description": "Software Engineer who <add stufff here>"
+		"name": "Daniel",
+		"link": "https://persona-mp3.github.io/takes/",
+		"description": "Personal blog for a Software Engineer writing about distributed systems, consensus protocols, and the state of the industry.",
+		"image": "/daniel-takes.png"
 	}
 ]

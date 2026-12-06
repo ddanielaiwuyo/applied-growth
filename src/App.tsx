@@ -130,6 +130,7 @@ interface Client {
 	name: string;
 	link: string;
 	description: string;
+	image?: string;
 }
 
 function isValidUrl(str: string): boolean {
@@ -151,19 +152,21 @@ function bgFromName(name: string): string {
 	return `rgb(${r},${g},${b})`;
 }
 
-function CardImage({ name, link }: { name: string; link: string }) {
+function CardImage({ name, link, image }: { name: string; link: string; image?: string }) {
 	const [failed, setFailed] = useState(false);
 	const reset = useCallback(() => setFailed(false), []);
 	useEffect(() => { reset(); }, [link, reset]);
 
-	if (!isValidUrl(link) || failed) {
+	const src = image ?? null;
+
+	if (!src || failed) {
 		return <div className="card-image" style={{ background: bgFromName(name) }} />;
 	}
 
 	return (
 		<img
 			className="card-image"
-			src={`https://image.thum.io/get/width/600/crop/300/${link}`}
+			src={src}
 			alt={name}
 			onError={() => setFailed(true)}
 		/>
@@ -195,7 +198,7 @@ function PortfolioContent() {
 						: {};
 					return (
 						<Tag key={i} className="portfolio-card" {...tagProps}>
-							<CardImage name={c.name} link={c.link} />
+							<CardImage name={c.name} link={c.link} image={c.image} />
 							<div className="card-body">
 								<h3 className="card-title">{c.name}</h3>
 								<p className="card-desc">{c.description}</p>
